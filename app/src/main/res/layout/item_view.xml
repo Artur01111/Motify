@@ -1,0 +1,97 @@
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="70dp"
+    android:orientation="vertical">
+
+    <!-- Номер задачи (без изменений) -->
+    <TextView
+        android:id="@+id/task_number"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:gravity="center"
+        android:textColor="#FFA000"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="1" />
+
+    <!-- === НАЧАЛО ИЗМЕНЕНИЙ: КОНТЕЙНЕР ДЛЯ СТАТУСА === -->
+    <!--
+    Мы заменяем ваш View (btn_ok) и ImageView (imageRight)
+    на этот FrameLayout. Он будет занимать то же самое место.
+    -->
+    <FrameLayout
+        android:id="@+id/status_container"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Состояние "ВЫПОЛНЕНО". Это ваша иконка галочки на фоне. -->
+        <ImageView
+            android:id="@+id/image_completed"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_ok"
+            android:padding="1dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/marker"
+            android:visibility="gone"
+            tools:visibility="gone" />
+
+        <!-- Состояние "В ПРОЦЕССЕ". Иконка загрузки/песочных часов. -->
+        <ImageView
+            android:id="@+id/icon_in_progress"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_ok"
+            android:padding="8dp"
+            android:src="@drawable/ic_in_progress"
+            android:visibility="gone"
+            app:tint="#FFA000"
+            tools:visibility="gone" />
+
+        <!-- Состояние "НЕ ВЫПОЛНЕНО". Просто фон без галочки. -->
+        <View
+            android:id="@+id/view_not_completed"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_ok"
+            android:visibility="visible"
+            tools:visibility="visible"/>
+
+    </FrameLayout>
+    <!-- === КОНЕЦ ИЗМЕНЕНИЙ === -->
+
+
+    <!-- Текст задачи (обновлены констрейнты) -->
+    <TextView
+        android:id="@+id/text_tasks"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/task_number"
+        app:layout_constraintEnd_toStartOf="@id/status_container"
+        app:layout_constraintStart_toEndOf="@id/task_number"
+        app:layout_constraintTop_toTopOf="@id/task_number"
+        tools:text="Прочитать 10 страниц" />
+
+    <!-- Нижняя линия (без изменений) -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:background="@drawable/poloska"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

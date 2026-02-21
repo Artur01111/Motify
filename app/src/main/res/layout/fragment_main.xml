@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1F1F1F"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".MainFragment">
+
+    <TextView
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:text="Hi, Alex!"
+        android:id="@+id/text_hello"
+        android:layout_marginTop="60dp"
+        android:layout_marginStart="20dp"
+        android:textColor="#F9A825"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/image_avatar"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginEnd="20dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_avatar_placeholder"
+        app:layout_constraintBottom_toBottomOf="@+id/text_hello"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/text_hello"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.CircleImageView" />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:background="@drawable/board_main"
+        android:id="@+id/container_xp"
+        app:layout_constraintStart_toStartOf="@id/text_hello"
+        app:layout_constraintEnd_toEndOf="@id/image_avatar"
+        app:layout_constraintTop_toBottomOf="@id/text_hello"
+        android:layout_marginTop="30dp"
+        android:layout_width="0dp"
+        android:layout_height="60dp">
+
+        <TextView
+            app:layout_constraintTop_toTopOf="parent"
+            android:text="Student of Habits"
+            android:id="@+id/txt_called"
+            android:textColor="@color/black"
+            android:layout_marginStart="20dp"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:textStyle="normal"
+            android:textSize="18sp"
+            android:textColor="@color/black"
+            android:id="@+id/txt_xp1"
+            app:layout_constraintTop_toTopOf="@id/txt_called"
+            android:layout_marginTop="2dp"
+            app:layout_constraintEnd_toStartOf="@id/txt_xp2"
+            android:layout_marginEnd="4dp"
+            android:text="263/"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/txt_xp2"
+            app:layout_constraintTop_toTopOf="@id/txt_called"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginEnd="35dp"
+            android:text="300"
+            android:textColor="@color/black"
+            android:textSize="18sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:textStyle="bold"
+            android:text="xp"
+            android:textColor="@color/black"
+            android:layout_marginStart="4dp"
+            android:textSize="18sp"
+            app:layout_constraintTop_toTopOf="@id/txt_xp2"
+            app:layout_constraintStart_toEndOf="@id/txt_xp2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <ProgressBar
+            app:layout_constraintStart_toStartOf="@id/txt_called"
+            app:layout_constraintTop_toBottomOf="@id/txt_called"
+            android:id="@+id/progressBar_xp"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="300dp"
+            android:layout_height="20dp"
+            android:max="100"
+            android:progress="80"
+            android:progressTint="#FFAF2D"
+            android:backgroundTint="#383838" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/text_tasks"
+        app:layout_constraintStart_toStartOf="@id/container_xp"
+        app:layout_constraintTop_toBottomOf="@id/container_xp"
+        android:text="Tasks"
+        android:layout_marginTop="25dp"
+        android:textColor="#F9A825"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginStart="4dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:background="@drawable/bg_item_view_round"
+        android:id="@+id/recyclerViewTasks"
+        android:layout_marginHorizontal="10dp"
+        android:layout_width="350dp"
+        android:layout_height="200dp"
+        app:layout_constraintTop_toBottomOf="@id/text_tasks"
+        android:layout_marginTop="10dp"
+        app:layout_constraintStart_toStartOf="@id/container_xp"
+        app:layout_constraintEnd_toEndOf="@id/container_xp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    <TextView
+        android:id="@+id/empty_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:text="You don't have any tasks yet.\nGo to ''Tasks'' to add"
+        android:textSize="16sp"
+        android:textColor="#8CFFFFFF"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/recyclerViewTasks"
+        app:layout_constraintBottom_toBottomOf="@id/recyclerViewTasks"
+        app:layout_constraintStart_toStartOf="@id/recyclerViewTasks"
+        app:layout_constraintEnd_toEndOf="@id/recyclerViewTasks"
+        tools:visibility="visible"/>
+    
+    <TextView
+        android:layout_marginTop="10dp"
+        android:id="@+id/text1"
+        app:layout_constraintTop_toBottomOf="@id/recyclerViewTasks"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="24dp"
+        android:text="Statistics"
+        android:textColor="#F9A825"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="24sp"/>
+    
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/statistics_board"
+        android:background="@drawable/bg_item_view_round"
+        app:layout_constraintStart_toStartOf="@id/recyclerViewTasks"
+        app:layout_constraintEnd_toEndOf="@id/recyclerViewTasks"
+        app:layout_constraintTop_toBottomOf="@+id/text1"
+        android:layout_marginTop="10dp"
+        android:layout_width="350dp"
+        android:layout_height="120dp">
+        
+        <TextView
+            android:id="@+id/txt_days"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:layout_marginTop="14dp"
+            android:layout_marginStart="10dp"
+            android:text="7 days"
+            android:textColor="@color/black"
+            android:textSize="38sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            app:layout_constraintStart_toStartOf="@+id/txt_days"
+            app:layout_constraintEnd_toEndOf="@id/txt_days"
+            app:layout_constraintTop_toBottomOf="@id/txt_days"
+            android:text="series"
+            android:textColor="@color/black"
+            android:textStyle="normal"
+            android:textSize="20sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        
+        <View
+            android:id="@+id/bar_m"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/txt_days"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/statistics_bar"
+            android:layout_marginBottom="20dp"
+            android:layout_width="20dp"
+            android:layout_height="5dp"/>
+
+        <TextView
+            app:layout_constraintStart_toStartOf="@id/bar_m"
+            app:layout_constraintEnd_toEndOf="@id/bar_m"
+            app:layout_constraintTop_toBottomOf="@id/bar_m"
+            android:text="Mon"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <View
+            android:id="@+id/bar_t"
+            app:layout_constraintBottom_toBottomOf="@id/bar_m"
+            app:layout_constraintStart_toEndOf="@id/bar_m"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/statistics_bar"
+            android:layout_width="20dp"
+            android:layout_height="5dp"/>
+
+        <TextView
+            app:layout_constraintStart_toStartOf="@id/bar_t"
+            app:layout_constraintEnd_toEndOf="@id/bar_t"
+            app:layout_constraintTop_toBottomOf="@id/bar_t"
+            android:text="Tue"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <View
+            android:id="@+id/bar_w"
+            app:layout_constraintBottom_toBottomOf="@id/bar_t"
+            app:layout_constraintStart_toEndOf="@id/bar_t"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/statistics_bar"
+            android:layout_width="20dp"
+            android:layout_height="5dp"
+            />
+
+        <TextView
+            app:layout_constraintStart_toStartOf="@id/bar_w"
+            app:layout_constraintEnd_toEndOf="@id/bar_w"
+            app:layout_constraintTop_toBottomOf="@id/bar_w"
+            android:text="Wed"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <View
+            android:id="@+id/bar_th"
+            app:layout_constraintBottom_toBottomOf="@id/bar_w"
+            app:layout_constraintStart_toEndOf="@id/bar_w"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/statistics_bar"
+            android:layout_width="20dp"
+            android:layout_height="5dp"
+            />
+
+        <TextView
+            app:layout_constraintStart_toStartOf="@id/bar_th"
+            app:layout_constraintEnd_toEndOf="@id/bar_th"
+            app:layout_constraintTop_toBottomOf="@id/bar_th"
+            android:text="Thu"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <View
+            android:id="@+id/bar_f"
+            app:layout_constraintBottom_toBottomOf="@id/bar_th"
+            app:layout_constraintStart_toEndOf="@id/bar_th"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/statistics_bar"
+            android:layout_width="20dp"
+            android:layout_height="5dp"
+            />
+
+        <TextView
+            app:layout_constraintStart_toStartOf="@id/bar_f"
+            app:layout_constraintEnd_toEndOf="@id/bar_f"
+            app:layout_constraintTop_toBottomOf="@id/bar_f"
+            android:text="Fri"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <View
+            android:id="@+id/bar_st"
+            app:layout_constraintBottom_toBottomOf="@id/bar_f"
+            app:layout_constraintStart_toEndOf="@id/bar_f"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/statistics_bar"
+            android:layout_width="20dp"
+            android:layout_height="5dp"
+            />
+
+        <TextView
+            app:layout_constraintStart_toStartOf="@id/bar_st"
+            app:layout_constraintEnd_toEndOf="@id/bar_st"
+            app:layout_constraintTop_toBottomOf="@id/bar_st"
+            android:text="Sat"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <View
+            android:id="@+id/bar_sn"
+            app:layout_constraintBottom_toBottomOf="@id/bar_st"
+            app:layout_constraintStart_toEndOf="@id/bar_st"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/statistics_bar"
+            android:layout_width="20dp"
+            android:layout_height="5dp"
+            />
+
+        <TextView
+            app:layout_constraintStart_toStartOf="@id/bar_sn"
+            app:layout_constraintEnd_toEndOf="@id/bar_sn"
+            app:layout_constraintTop_toBottomOf="@id/bar_sn"
+            android:text="Sun"
+            android:textColor="@color/black"
+            android:textSize="12sp"
+            android:textStyle="normal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/txt_achievements"
+        app:layout_constraintTop_toBottomOf="@id/statistics_board"
+        app:layout_constraintStart_toStartOf="@id/text1"
+        android:text="Achievements"
+        android:textColor="@color/yellow"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginTop="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewAchievements"
+        android:layout_marginHorizontal="10dp"
+        android:layout_width="350dp"
+        android:layout_height="90dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/txt_achievements"
+        app:layout_constraintStart_toStartOf="@id/container_xp"
+        app:layout_constraintEnd_toEndOf="@id/container_xp" />
+
+    <View
+        android:id="@+id/scrim_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone" />
+
+    <!-- Наше нижнее меню -->
+
+    <include
+        android:id="@+id/bottom_sheet"
+        layout="@layout/bottom_sheet_timer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

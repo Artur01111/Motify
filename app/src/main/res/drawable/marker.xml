@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+
+    <!-- Зелёный квадрат с закруглёнными углами -->
+    <path
+        android:fillColor="#FFAF2D"
+        android:pathData="M5,0h30a5,5 0 0 1 5,5v30a5,5 0 0 1 -5,5h-30a5,5 0 0 1 -5,-5v-30a5,5 0 0 1 5,-5z"/>
+
+    <!-- Белая галочка -->
+    <path
+        android:strokeColor="@color/black"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M10,20 L17,27 L30,12"/>
+</vector>

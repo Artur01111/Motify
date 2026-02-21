@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#1F1F1F"
+    tools:context=".TasksFragment">
+
+    <!-- Ваши существующие верхние элементы -->
+    <TextView
+        app:layout_constraintStart_toStartOf="@id/habitsRecyclerView"
+        app:layout_constraintTop_toTopOf="parent"
+        android:text="Choose a task"
+        android:id="@+id/text_choose"
+        android:layout_marginTop="60dp"
+
+        android:textColor="#FFA000"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/txt_1"
+        android:textStyle="normal"
+        android:textSize="16sp"
+        android:textColor="#FBC02D"
+        app:layout_constraintStart_toStartOf="@id/text_choose"
+        app:layout_constraintTop_toBottomOf="@id/text_choose"
+        android:layout_marginTop="4dp"
+        android:text="Divide your day into small victories"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <ProgressBar
+        android:id="@+id/progressBar_xp"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="350dp"
+        app:layout_constraintStart_toStartOf="@id/text_choose"
+        app:layout_constraintTop_toBottomOf="@id/txt_1"
+        android:layout_marginTop="10dp"
+        android:layout_height="20dp"
+        android:max="100"
+        android:progress="80"
+        android:progressTint="#FFA000"
+        android:backgroundTint="#383838" />
+
+    <TextView
+        android:id="@+id/tasks_completed"
+        app:layout_constraintStart_toStartOf="@id/progressBar_xp"
+        app:layout_constraintTop_toBottomOf="@id/progressBar_xp"
+        android:text="3/10 tasks completed"
+        android:textStyle="normal"
+        android:textColor="#FFA000"
+        android:textSize="14sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/txt_2"
+        app:layout_constraintStart_toStartOf="@id/progressBar_xp"
+        app:layout_constraintTop_toTopOf="@id/tasks_completed"
+        android:layout_marginTop="30dp"
+        android:text="Useful habits"
+        android:textStyle="bold"
+        android:textColor="#FFA000"
+        android:textSize="32sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <!-- Кнопки для переключения списков ("табы") -->
+    <LinearLayout
+        android:id="@+id/tabs_container"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txt_2"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Кнопка "Свои" теперь слева -->
+        <Button
+            android:id="@+id/btn_custom_habits"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Custom"
+            android:backgroundTint="#FFA000"
+            android:layout_marginEnd="8dp"/>
+
+        <!-- Кнопка "Общие" теперь справа -->
+        <Button
+            android:id="@+id/btn_general_habits"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Default"
+            android:backgroundTint="#404040"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <!-- UI для добавления своей привычки (изначально скрыт) -->
+    <EditText
+        android:id="@+id/et_new_habit"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:hint="Habit Name"
+        android:textColor="@color/white"
+        android:textColorHint="#99FFFFFF"
+        android:backgroundTint="#FFA000"
+        android:visibility="gone"
+        tools:visibility="visible"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintTop_toBottomOf="@id/tabs_container"
+        app:layout_constraintStart_toStartOf="@id/tabs_container"
+        app:layout_constraintEnd_toStartOf="@+id/btn_add_habit"/>
+
+    <Button
+        android:id="@+id/btn_add_habit"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:text="Create"
+        android:enabled="false"
+        android:backgroundTint="#404040"
+        android:visibility="gone"
+        tools:visibility="visible"
+        app:layout_constraintTop_toTopOf="@id/et_new_habit"
+        app:layout_constraintBottom_toBottomOf="@id/et_new_habit"
+        app:layout_constraintEnd_toEndOf="@id/tabs_container" /> <!-- Закрывающий слэш и скобка -->
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/habitsRecyclerView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_item_view_round"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/btn_save_choice"
+        app:layout_constraintEnd_toEndOf="@id/tabs_container"
+        app:layout_constraintStart_toStartOf="@id/tabs_container"
+        app:layout_constraintTop_toBottomOf="@id/et_new_habit"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <!-- Ваша кнопка сохранения -->
+    <Button
+        android:id="@+id/btn_save_choice"
+        android:layout_width="350dp"
+        android:layout_height="70dp"
+        android:layout_marginBottom="30dp"
+        android:backgroundTint="#FFA000"
+        android:text="Save Selection"
+        android:textColor="@color/white"
+        android:textSize="16dp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/habitsRecyclerView"
+        app:layout_constraintStart_toStartOf="@id/habitsRecyclerView" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/mainFragment"
+        android:icon="@drawable/ic_home"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/tasksFragment"
+        android:icon="@drawable/ic_tasks_list"
+        android:title="Tasks" />
+
+    <item
+        android:id="@+id/socialFragment"
+        android:icon="@drawable/ic_friends"
+        android:title="Friends" />
+
+</menu>
